@@ -1,11 +1,20 @@
 # Media Downloader
 
-Aplicação web fullstack para download de vídeos do **YouTube**, **Facebook**, **Instagram** e **TikTok** em MP3 (áudio) e MP4 (vídeo).
+Aplicacao web fullstack para download de videos do **YouTube**, **Facebook**, **Instagram** e **TikTok** em MP3 (audio) e MP4 (video).
 
+[![Deploy](https://img.shields.io/badge/Deploy-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://media-downloader-ut3m.onrender.com)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+
+## Demo
+
+**Acesse agora:** [https://media-downloader-ut3m.onrender.com](https://media-downloader-ut3m.onrender.com)
+
+> O servidor pode levar alguns segundos para iniciar caso esteja inativo (free tier do Render).
+
+![Media Downloader - Tela inicial](docs/screenshot-home.png)
 
 ## Plataformas Suportadas
 
@@ -18,14 +27,14 @@ Aplicação web fullstack para download de vídeos do **YouTube**, **Facebook**,
 
 ## Funcionalidades
 
-- **Seleção de plataforma**: escolha entre YouTube, Facebook, Instagram ou TikTok antes de colar o link
-- **Busca de vídeo**: preview com título, thumbnail, duração, canal e views (quando disponíveis)
-- **Download MP3**: extraia o áudio com qualidade selecionável (128, 192 ou 320 kbps)
-- **Download MP4**: baixe o vídeo com áudio em resolução selecionável (360p a 4K)
-- **Validação de URL**: valida o formato do link conforme a plataforma selecionada
-- **Feedback visual**: loading com nome da plataforma, mensagens de erro específicas por plataforma
-- **Download via stream**: arquivos processados via arquivo temporário e stream para não sobrecarregar a memória
-- **Arquitetura extensível**: adicionar nova plataforma requer apenas um novo padrão de URL e configuração
+- **Selecao de plataforma**: escolha entre YouTube, Facebook, Instagram ou TikTok antes de colar o link
+- **Busca de video**: preview com titulo, thumbnail, duracao, canal e views (quando disponiveis)
+- **Download MP3**: extraia o audio com qualidade selecionavel (128, 192 ou 320 kbps)
+- **Download MP4**: baixe o video com audio em resolucao selecionavel (360p a 4K)
+- **Validacao de URL**: valida o formato do link conforme a plataforma selecionada
+- **Feedback visual**: loading com nome da plataforma, mensagens de erro especificas por plataforma
+- **Download via stream**: arquivos processados via arquivo temporario e stream para nao sobrecarregar a memoria
+- **Arquitetura extensivel**: adicionar nova plataforma requer apenas um novo padrao de URL e configuracao
 
 ## Tecnologias
 
@@ -38,59 +47,39 @@ Aplicação web fullstack para download de vídeos do **YouTube**, **Facebook**,
 ### Backend
 - Node.js + Express + TypeScript
 - yt-dlp (via child_process)
-- FFmpeg (para merge de vídeo+áudio e conversão)
+- FFmpeg (para merge de video+audio e conversao)
 
-## Pré-requisitos
+### Deploy
+- Docker (multi-stage build)
+- Render (Web Service)
 
-### 1. Node.js (v18+)
-Baixe em [nodejs.org](https://nodejs.org)
+## Rodando localmente
 
-### 2. yt-dlp
-```bash
-# Windows (via pip)
-pip install yt-dlp
+### Pre-requisitos
 
-# macOS (via Homebrew)
-brew install yt-dlp
+- **Node.js** v18+ ([nodejs.org](https://nodejs.org))
+- **yt-dlp** (`pip install yt-dlp`)
+- **FFmpeg** (`winget install FFmpeg` / `brew install ffmpeg` / `apt install ffmpeg`)
 
-# Linux
-sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
-sudo chmod a+rx /usr/local/bin/yt-dlp
-```
-
-### 3. FFmpeg
-```bash
-# Windows (via winget)
-winget install FFmpeg
-
-# macOS (via Homebrew)
-brew install ffmpeg
-
-# Linux (Ubuntu/Debian)
-sudo apt install ffmpeg
-```
-
-Verifique a instalação:
+Verifique a instalacao:
 ```bash
 yt-dlp --version
 ffmpeg -version
 ```
 
-## Setup
+### Setup
 
-### 1. Clone o repositório
 ```bash
-git clone https://github.com/seu-usuario/youtube-downloader.git
-cd youtube-downloader
-```
+# Clone o repositorio
+git clone https://github.com/SamukaCode/Media-Downloader.git
+cd Media-Downloader
 
-### 2. Instale as dependências
-```bash
+# Instale as dependencias
 cd server && npm install
 cd ../client && npm install
 ```
 
-### 3. Rode o projeto
+### Executando
 
 Em dois terminais:
 
@@ -111,18 +100,18 @@ Acesse: [http://localhost:5173](http://localhost:5173)
 ## Estrutura do Projeto
 
 ```
-youtube-downloader/
+Media-Downloader/
 ├── client/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── PlatformSelector.tsx   # Seleção de plataforma
-│   │   │   ├── UrlInput.tsx           # Input com validação por plataforma
-│   │   │   ├── VideoPreview.tsx       # Preview flexível (campos opcionais)
-│   │   │   └── DownloadButtons.tsx    # Download com qualidade selecionável
+│   │   │   ├── PlatformSelector.tsx   # Selecao de plataforma
+│   │   │   ├── UrlInput.tsx           # Input com validacao por plataforma
+│   │   │   ├── VideoPreview.tsx       # Preview flexivel (campos opcionais)
+│   │   │   └── DownloadButtons.tsx    # Download com qualidade selecionavel
 │   │   ├── types/
 │   │   │   └── platform.ts           # Tipos e constantes de plataformas
 │   │   ├── utils/
-│   │   │   └── validatePlatformUrl.ts # Validação de URL por plataforma
+│   │   │   └── validatePlatformUrl.ts # Validacao de URL por plataforma
 │   │   ├── App.tsx
 │   │   └── main.tsx
 │   └── ...
@@ -131,12 +120,14 @@ youtube-downloader/
 │   │   ├── routes/
 │   │   │   └── download.ts           # Rotas da API (multi-plataforma)
 │   │   ├── services/
-│   │   │   ├── downloader.ts         # Serviço unificado de download
-│   │   │   └── platformConfig.ts     # Configurações por plataforma
+│   │   │   ├── downloader.ts         # Servico unificado de download
+│   │   │   └── platformConfig.ts     # Configuracoes por plataforma
 │   │   ├── utils/
-│   │   │   └── validation.ts         # Validação multi-plataforma
+│   │   │   └── validation.ts         # Validacao multi-plataforma
 │   │   └── index.ts
 │   └── ...
+├── Dockerfile
+├── render.yaml
 └── README.md
 ```
 
@@ -146,7 +137,7 @@ youtube-downloader/
 Retorna a lista de plataformas suportadas.
 
 ### `POST /api/info`
-Retorna informações do vídeo.
+Retorna informacoes do video.
 
 **Request:**
 ```json
@@ -175,19 +166,19 @@ Retorna informações do vídeo.
 ### `GET /api/download?url={url}&platform={platform}&format={mp3|mp4}&quality={quality}`
 Retorna o arquivo para download.
 
-## Limitações
+## Limitacoes
 
-- **Instagram**: vídeos de contas privadas não podem ser baixados sem autenticação
-- **Facebook**: alguns vídeos podem requerer login
-- **TikTok**: vídeos privados ou removidos não estão acessíveis
-- **Qualidade**: as resoluções disponíveis dependem do que a plataforma oferece para cada vídeo
+- **Instagram**: videos de contas privadas nao podem ser baixados sem autenticacao
+- **Facebook**: alguns videos podem requerer login
+- **TikTok**: videos privados ou removidos nao estao acessiveis
+- **Qualidade**: as resolucoes disponiveis dependem do que a plataforma oferece para cada video
 
 ## Adicionando uma nova plataforma
 
-1. Adicione os padrões de URL em `server/src/utils/validation.ts` e `client/src/utils/validatePlatformUrl.ts`
-2. Adicione a configuração em `server/src/services/platformConfig.ts`
-3. Adicione a plataforma em `client/src/types/platform.ts` (com ícone SVG em `PlatformSelector.tsx`)
+1. Adicione os padroes de URL em `server/src/utils/validation.ts` e `client/src/utils/validatePlatformUrl.ts`
+2. Adicione a configuracao em `server/src/services/platformConfig.ts`
+3. Adicione a plataforma em `client/src/types/platform.ts` (com icone SVG em `PlatformSelector.tsx`)
 
-## Licença
+## Licenca
 
 MIT
