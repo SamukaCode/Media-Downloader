@@ -35,7 +35,7 @@ export default function UrlInput({ platform, onSearch, loading }: UrlInputProps)
 
   return (
     <form onSubmit={handleSubmit} className="w-full">
-      <div className="flex gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
             <svg
@@ -66,7 +66,7 @@ export default function UrlInput({ platform, onSearch, loading }: UrlInputProps)
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center gap-2 rounded-xl bg-red-600 px-8 py-4 font-semibold text-white transition-all hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-8 py-4 font-semibold text-white transition-all hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? (
             <svg className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
