@@ -202,7 +202,12 @@ const PLATFORM_ERROR_MESSAGES: Record<string, Record<string, string>> = {
   },
 };
 
-function getReadableError(platform: Platform, stderr: string): string {
+function getReadableError(
+  platform: Platform,
+  stderr: string,
+  action: "info" | "download" = "info"
+): string {
+  console.error(`[yt-dlp:${platform}:${action}]`, stderr.trim().split("\n").slice(-5).join("\n"));
   const platformErrors = PLATFORM_ERROR_MESSAGES[platform] || {};
   const lowerStderr = stderr.toLowerCase();
 
@@ -213,6 +218,9 @@ function getReadableError(platform: Platform, stderr: string): string {
   }
 
   const config = getPlatformConfig(platform);
+  if (action === "download") {
+    return `Falha ao baixar o vídeo do ${config.name}. Tente novamente em instantes ou escolha outra qualidade.`;
+  }
   return `Falha ao buscar informações do ${config.name}. O vídeo pode estar indisponível ou com acesso restrito.`;
 }
 
@@ -386,5 +394,5 @@ export async function downloadToFile(
     }
   }
 
-  throw new Error(getReadableError(platform, lastError));
+  throw new Error(getReadableError(platform, lastError, "download"));
 }

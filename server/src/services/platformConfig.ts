@@ -14,7 +14,8 @@ export interface PlatformConfig {
 const configs: Record<Platform, PlatformConfig> = {
   youtube: {
     name: "YouTube",
-    extraArgs: [],
+    // YouTube exige um runtime JS para resolver as assinaturas dos vídeos
+    extraArgs: ["--js-runtimes", "node"],
     supportsAudio: true,
     supportsVideo: true,
     defaultVideoHeight: 720,
